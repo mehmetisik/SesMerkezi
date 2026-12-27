@@ -1,0 +1,276 @@
+SES MERKEZİ  (MicMuter + Ses Köprüsü tek programda)
+====================================================
+
+KURULUM (bir kere)
+1) Zip içindeki tüm dosyaları aynı klasöre çıkarın:
+   SesMerkezi.cs, Mikrofon.cs, Kopru.cs, MikAktar.cs, Klavye.cs, Dosya.cs, Ag.cs,
+   Yardim.cs, Hakkinda.cs, Yedek.cs, SesKoprusu.ico, Derle.bat
+2) Derle.bat'a çift tıklayın. Aynı klasörde SesMerkezi.exe oluşur.
+   (Ekstra bir şey kurmanıza gerek yok; Windows'ta hazır gelen .NET Framework
+   derleyicisi kullanılır.)
+3) SesMerkezi.exe'yi çalıştırın. Eski MicMuter.exe ve SesKoprusu.exe artık
+   gerekmez; isterseniz silebilirsiniz.
+
+ESKİ PROGRAMLARDAN GEÇİŞ (otomatik)
+- Ayarlarınız korunur: mikrofon ayarları yine %APPDATA%\MicMuter\settings.ini,
+  Ses Köprüsü ayarları yine %APPDATA%\SesKoprusu\ayarlar.txt dosyasından okunur.
+- Eski MicMuter veya Ses Köprüsü açıkken Ses Merkezi'ni başlatırsanız, aynı
+  kısayolları ve portları kullandıkları için kapatılmalarını önerir.
+- Eski programlardan biri "Windows açılınca başlat" olarak ayarlıysa, o kayıt
+  kaldırılır ve yerine Ses Merkezi otomatik başlatılır.
+- Eskiden iki program da Ctrl+Alt+M kullanıyordu. Tek programda çakışmasın diye
+  Ses Köprüsü'nün "sesi kapat/aç" kısayolu Ctrl+Alt+K olarak değiştirilir
+  (Ayarlar sekmesinden istediğiniz gibi değiştirebilirsiniz). Mikrofon
+  susturma Ctrl+Alt+M olarak kalır.
+
+PENCERE (tepsi simgesine çift tıklayın)
+8 sekme var (Mik Aktar, Klavye/Fare, Ağ ve Yardım sekmeleri aşağıda ayrıca anlatılıyor):
+- Mikrofon : eski MicMuter ayarları (Kısayol, Bas-Konuş, Bildirim, Mikrofonlar).
+             Değişiklikler "Kaydet"e basınca uygulanır; "Geri Al" kaydedilmemiş
+             değişiklikleri geri alır.
+- Gönder   : bu bilgisayarın sesini başka bilgisayara gönderme.
+- Al       : diğer bilgisayardan gelen sesi çalma.
+- Ayarlar  : Ses Köprüsü kısayolları, uzaktan kontrol, gecikme, Windows ile
+             başlatma, güvenlik duvarı izni.
+Pencereyi çarpıyla kapatınca program KAPANMAZ, tepside çalışmaya devam eder
+(mikrofon kısayolları her zaman çalışsın diye). Tamamen kapatmak için tepsi
+simgesine sağ tık > Çıkış.
+
+TEPSİ SİMGESİ
+- Simgenin rengi mikrofonu gösterir: yeşil = açık, kırmızı = kapalı,
+  gri = mikrofon yok.
+- Sağ alt köşedeki küçük nokta Ses Köprüsü'nü gösterir:
+    nokta yok = köprü kapalı
+    sarı      = gönderim/dinleme açık, ses bekleniyor
+    mavi      = ses akıyor
+    koyu gri  = köprü sesi kapatılmış
+- Sağ tık menüsü: Ses Merkezi'ni Aç, mikrofon sustur/aç, Sağırlaştır,
+  Dinlemeyi/Göndermeyi Başlat-Durdur, Diğer PC'nin gönderimini başlat/durdur,
+  Köprü sesini kapat/aç, simgeleri taşıma, Çıkış.
+
+SADECE SES GÖNDEREN BİLGİSAYAR İÇİN ("sadece Ses Köprüsü" modu)
+Aynı program iki bilgisayarda da çalışır. Sesi gönderen (medya) bilgisayarda
+mikrofon özelliklerine gerek yoksa:
+1) Ayarlar sekmesinde "Mikrofon özelliklerini kullan" kutucuğunun işaretini
+   kaldırın. Mikrofon kısayolları, Bas-Konuş, ekran simgeleri ve sesli anons
+   tamamen durur, Mikrofon sekmesi gizlenir, tepside Ses Köprüsü simgesi
+   görünür. Program yeniden başlatmaya gerek kalmadan geçiş yapar; kutucuğu
+   tekrar işaretleyince her şey geri gelir.
+2) Önerilen ayarlar (medya bilgisayarında):
+   - Gönder sekmesinde alıcı olarak oyun bilgisayarı seçili olsun.
+   - Ayarlar'da "Windows açılınca başlat" ve "Uzaktan kontrol" işaretli olsun.
+   Böylece medya bilgisayarına hiç dokunmadan, oyun bilgisayarının Al
+   sekmesinden ya da tepsi menüsünden "Diğer PC: Gönderimi Başlat/Durdur"
+   ile gönderimi yönetebilirsiniz.
+
+KISAYOLLAR (varsayılanlar)
+- Ctrl + Alt + M         : mikrofonu sustur / aç
+- Ctrl + Alt + K         : Ses Köprüsü sesini kapat / aç
+- Ctrl + Alt + Yukarı    : Ses Köprüsü sesini artır
+- Ctrl + Alt + Aşağı     : Ses Köprüsü sesini azalt
+  (Bu üç kısayolda ekrandaki kutuda "Uzak ses kapalı", "Uzak ses açık",
+  "Uzak ses %80" gibi yazar; böylece diğer bilgisayardan gelen sesin
+  değiştiğini anlarsınız. Sadece gönderen bilgisayarda kapat/aç kısayolu
+  gönderimi durdurur ve "Gönderim kapalı / açık" yazar.)
+- İsteğe bağlı: ayrı sustur/aç kısayolları, Sağırlaştırma kısayolu,
+  Bas-Konuş tuşu (Mikrofon > Kısayol / Bas-Konuş sekmelerinden).
+Mikrofon ve köprü kısayolları aynı tuşa atanamaz; program bunu kaydederken
+uyarır. Bir kısayol kutusuna tıkladığınızda, yeni tuşa basabilmeniz için tüm
+kısayollar geçici olarak durur; kutudan çıkınca tekrar çalışır.
+
+MİKROFON ÖZELLİKLERİ (eski MicMuter)
+- Oyun odaktayken de çalışır. Türkçe sesli anons ("Mikrofon kapalı/açık"),
+  kısa ton veya kendi .wav dosyanız.
+  Ses düzeyleri Mikrofon > Bildirim sekmesinden ayrı ayrı ayarlanır:
+  "Ses efekti düzeyi" (ton ve .wav dosyaları) ve "Anons düzeyi" (sesli anons).
+  Yanlarındaki "Dene" düğmesiyle dinleyip Kaydet'e basın. (.wav dosyaları
+  16-bit PCM ise kısılabilir; başka biçimdeki dosyalar kendi düzeyinde çalar.)
+- Mikrofon kapalıyken tüm pencerelerin üstünde kırmızı simge. Taşımak için
+  tepsi menüsünden "Simgeyi Taşı (Sürükle)", bitince "Konumu Kaydet".
+- Bas-Konuş: atanan tuşa basılı tutunca mikrofon açılır, bırakınca kapanır;
+  isteğe bağlı yeşil "konuşuyor" simgesi. Bas-Konuş'u etkinleştirip
+  kaydedince mikrofon hemen kapanır; Bas-Konuş'u kapatıp kaydedince mikrofon
+  açılır.
+- Sağırlaştırma: mikrofon ve hoparlör/kulaklık sesini tek tuşla birlikte
+  kapatır/açar. Sağırlaştırılmışken kırmızı mikrofon simgesinin hemen yanında
+  üstü çizili kırmızı bir hoparlör simgesi de görünür (mikrofon simgesiyle
+  birlikte taşınır, aynı boyuttadır).
+  Sağırlaştırma için ayrı ses dosyası seçebilirsiniz: Mikrofon > Bildirim
+  sekmesinde "Sağırlaştırma:" ve "Sağırlaştırma bitince:" satırları (.wav).
+  Bunlar yalnızca sağırlaştırırken ve sağırlaştırmadan çıkarken çalar; boş
+  bırakılırsa mikrofon kapanma/açılma sesleri çalar. Sağırlaştırırken önce ses
+  (ve anons) çalınır, bittikten sonra hoparlör kapanır - böylece duyarsınız. Hoparlör sesini başka yoldan açarsanız
+  (Windows ses ayarı, klavyedeki ses tuşu, yeni kulaklık takmak) hoparlör
+  simgesi birkaç saniye içinde kendiliğinden kalkar.
+- "Hâlâ kapalı" hatırlatması, Mikrofonlar sekmesinde canlı seviye göstergesi.
+- Birden fazla mikrofon varsa ve susturma tutmuyorsa: Mikrofon > Kısayol
+  sekmesinde "Tüm mikrofonlar"ı seçin.
+- Discord gibi uygulamalarda ses gitmeye devam ederse: program o uygulamanın
+  kendi ses oturumunu da susturur; yine olmazsa Discord'u yeniden başlatın.
+
+SES KÖPRÜSÜ ÖZELLİKLERİ
+- Sesi alacak bilgisayarda "Al" sekmesinden "Dinlemeyi Başlat"a basın.
+- Sesi gönderecek bilgisayarda "Gönder" sekmesinden "Ağda Bul" ile alıcıyı
+  seçip "Göndermeyi Başlat"a basın. "Bağlantıyı Test Et" ile kontrol edin.
+- Gönder ve Al sekmelerindeki "Program açılınca ... otomatik başla" kutucuğunu
+  işaretlerseniz gönderme/dinleme program her açıldığında kendiliğinden başlar.
+- İki bilgisayarda da Ses Merkezi kurulu olmalı (portlar değişmedi: 24680 ses,
+  24681 uzaktan kontrol; eski Ses Köprüsü ile de konuşabilir).
+- Bağlantı kurulamıyorsa: sesi alan bilgisayarda Ayarlar > "Güvenlik Duvarı
+  İzni Ekle". (Eski Ses Köprüsü ile eklediğiniz izin port bazlı olduğu için
+  geçerli kalır. Ses Merkezi ilk açıldığında Windows izin sorarsa "İzin ver"
+  deyin.)
+
+MİKROFON AKTARMA (Mik Aktar sekmesi)
+Oyun bilgisayarına takılı mikrofonu medya bilgisayarındaki Discord, OBS gibi
+programlarda kullanmanızı sağlar. Varsayılan olarak kapalıdır; kapalıyken
+port açmaz, mikrofonu dinlemez ve program eskisi gibi çalışır.
+1) Medya bilgisayarına VB-CABLE kurun (vb-audio.com/Cable), yeniden başlatın.
+   Windows'un varsayılan ses çıkışı hoparlörünüz olarak kalsın.
+2) Medya bilgisayarı: Mik Aktar > "AL", diğer bilgisayar = oyun PC,
+   çıkış = "CABLE Input", sonra "Mikrofon aktarmayı etkinleştir".
+3) Oyun bilgisayarı: Mik Aktar > "GÖNDER", diğer bilgisayar = medya PC,
+   mikrofonu seçin, sonra "Mikrofon aktarmayı etkinleştir".
+4) Discord/OBS'de (medya PC) mikrofon olarak "CABLE Output"u seçin.
+- Etkin bırakırsanız program her açıldığında kendiliğinden başlar. Tepsi
+  menüsünden de "Mikrofon Aktarmayı Kapat/Aç" ile yönetilir.
+- Mikrofonu kısayolla ya da Bas-Konuş ile kapatınca aktarılan ses de kesilir.
+- Yalnızca "Diğer bilgisayar" kutusunda seçili adresten gelen ses kabul edilir.
+- Gecikmenin çoğu VB-CABLE'ın kendi tamponundan gelir.
+- Ses portu + 4 (24684, UDP) kullanılır.
+
+KLAVYE/FARE PAYLAŞIMI (Klavye/Fare sekmesi)
+Oyun bilgisayarının klavye ve faresini bir tuşla medya bilgisayarına geçirip
+aynı tuşla geri alırsınız (iki klavye/fare kullanmaya gerek kalmaz).
+Kurulum (bir kez):
+1) İki bilgisayarda da Klavye/Fare sekmesinde "Klavye/fare paylaşımını
+   etkinleştir" işaretli olsun.
+2) Oyun bilgisayarı: Ayarlar'da "Uzaktan kontrol" işaretli olsun ve Al
+   sekmesinde medya bilgisayarının adresi yazılı olsun ("Bul" ile).
+3) Medya bilgisayarı: Gönder sekmesinde hedef olarak oyun bilgisayarı seçili
+   olsun (güvenlik için yalnızca o bilgisayardan gelen bağlantı kabul edilir).
+   Ayarlar > "Güvenlik Duvarı İzni Ekle"ye bir kez basın (TCP 24682-24683
+   açılır). Dosya aktarımı iki yönlü olduğu için bunu İKİ bilgisayarda da
+   yapın.
+Kullanım:
+- Geçiş kısayolu (varsayılan Scroll Lock): basınca klavye/fare medya
+  bilgisayarına geçer, ekranda "KLAVYE/FARE → DİĞER PC" yazar. Tekrar basınca
+  geri döner. Kısayolu Klavye/Fare sekmesinden değiştirebilirsiniz.
+- Acil dönüş: Ctrl+Alt+Shift+Esc her zaman klavye/fareyi geri getirir.
+- KENARDAN GEÇİŞ: Klavye/Fare sekmesinde diğer bilgisayarın ekranının bu
+  ekranın neresinde olduğunu seçin (Sağında/Solunda/Üstünde/Altında) ve
+  "Açık"ı işaretleyin ya da kısayola basın (varsayılan Pause tuşu, aç/kapat).
+  Açıkken fare o kenara gelince klavye/fare diğer bilgisayara geçer ve fare
+  orada karşı kenardan, aynı hizadan çıkar; diğer bilgisayarda o kenardan
+  geri gelince buraya döner. Scroll Lock ile geçiş de çalışmaya devam eder.
+  Fare tuşu basılıyken (pencere sürüklerken) ve imleci kendi penceresine
+  kilitleyen oyunlarda kenardan geçiş olmaz; yine de oyun oynarken
+  kısayolla kapatmanız önerilir.
+- Bağlantı koparsa klavye/fare kendiliğinden oyun bilgisayarına döner; medya
+  bilgisayarında basılı kalan tuş olmaz.
+- "Panoyu paylaş" açıksa: geçerken kopyaladığınız yazı medya bilgisayarına,
+  dönerken medya bilgisayarında kopyaladığınız yazı oyun bilgisayarına
+  aktarılır (yalnızca metin).
+DOSYA AKTARIMI (kopyala → geç → yapıştır)
+- Gezgin'de dosya/klasörleri kopyalayın (Ctrl+C), geçiş kısayoluyla diğer
+  bilgisayara geçin, orada istediğiniz klasörde Ctrl+V yapın. Ters yönde de
+  aynısı çalışır (diğer bilgisayarda kopyalayıp geri dönünce).
+- Aktarım geçiş anında arka planda başlar; ekranda "Dosya aktarılıyor %40"
+  görünür, bitince "DOSYALAR HAZIR - Ctrl+V ile yapıştır" yazar. Bitmeden
+  yapıştırırsanız henüz bir şey yapıştırılmaz.
+- Boyut sınırı yoktur (yalnızca diskteki boş yer). Yer yetmezse aktarım
+  başlamadan uyarı verir.
+- "Şu boyuttan büyükse onay sor" (varsayılan 2048 MB) üstündeki aktarımlarda
+  dosya adı ve toplam boyut gösterilip onay istenir. 0 yazarsanız her zaman
+  sorar.
+- "Aktarım hızı sınırı" (varsayılan %70): aktarım ağ hızının bu kadarını
+  kullanır, böylece internetiniz yavaşlamaz. Hâlâ yavaşlama olursa değeri
+  düşürün (özellikle Wi-Fi'de Windows'un gösterdiği hız gerçek hızdan yüksek
+  olabilir). 100 = sınırsız.
+- Aynı kopyalama tekrar tekrar gönderilmez; yalnızca yeni kopyaladığınız
+  dosyalar geçişte aktarılır. Kullanımda olan (açık/kilitli) dosyalar atlanır.
+- Gelen dosyalar yapıştırılana kadar geçici bir klasörde durur
+  (%LOCALAPPDATA%\SesMerkezi\Gelen). Yapıştırınca oraya taşınır; bir günden
+  eski yapıştırılmamış dosyalar otomatik silinir.
+- Tepsi menüsünde "Dosya Aktarımını İptal Et" ile süren aktarımı
+  durdurabilirsiniz.
+
+Sınırlar:
+- Medya bilgisayarında yönetici izni isteyen pencerelere (UAC onayı) ve kilit
+  ekranına tuş gönderilemez; Ctrl+Alt+Del iletilemez.
+- Valorant (Vanguard), FACEIT gibi çekirdek düzeyinde hile koruması olan
+  oyunlar bu özelliği engelleyebilir. Böyle bir oyunda sorun olursa
+  özelliği kapatın.
+- Tuşlar ev ağında şifrelenmeden gider; medya bilgisayarında şifre yazarken
+  bunu bilin.
+
+AĞ SEKMESİ (cihaz listesi ve Uzak Masaüstü)
+- "Ağı Tara": yerel ağdaki tüm cihazları (bilgisayar, telefon, TV, modem...)
+  listeler. Ses Merkezi çalışan bilgisayarlar üstte, yeşil ve ayrı bir grupta
+  görünür; yanında durumları yazar: dinliyor (ses almaya hazır) / ses
+  alıyor / ses gönderiyor, klavye/fare paylaşımı, dosya aktarımı, RDP.
+  Sekme açıkken bu durumlar birkaç saniyede bir kendiliğinden yenilenir.
+- Bir cihaza tıklayınca alttaki kutuda ayrıntıları görünür.
+- "Uzak Masaüstü" (ya da cihaza çift tıklama): Windows'un Uzak Masaüstü
+  bağlantısını o cihaza açar. O bilgisayarda Uzak Masaüstü açık olmalı
+  (Ayarlar > Sistem > Uzak Masaüstü). Ses Merkezi çalışan bilgisayarlarda
+  bunun açık olup olmadığı listede görünür.
+- "Ses gönderim hedefi yap": bu bilgisayarın sesi seçilen cihaza gönderilir
+  (Gönder sekmesindeki adresi doldurur).
+- "Al / Klavye için seç": seçilen cihaz, Al sekmesindeki "diğer bilgisayar"
+  olur (uzaktan başlat/durdur, klavye/fare ve dosya aktarımı için).
+- Ses Merkezi çalışan bir bilgisayarın listede görünmesi için orada
+  Ayarlar'da "Uzaktan kontrol" işaretli olmalı.
+- Bazı cihazlar adını söylemez; onlar "(adı bilinmiyor)" olarak, IP
+  adresiyle görünür.
+
+YARDIM SEKMESİ (kurulum kontrolü)
+- Bilgisayarın hazır olup olmadığını gösterir: güvenlik duvarı izni, Uzak
+  Masaüstü, Windows ile başlatma, bu bilgisayarın adresi ve port numarası.
+  Eksik olanın yanındaki düğmeyle tek tuşla düzeltirsin ("Tek Tuşla Kur"
+  güvenlik duvarı izinlerini ekler, yönetici izni ister).
+- Program her açılışta güvenlik duvarı iznini kontrol eder; eksikse ya da
+  Windows programı engelliyorsa saatin yanında uyarı çıkar.
+- "Hakkında" düğmesi: programın ne işe yaradığı, adım adım nasıl kullanıldığı,
+  nasıl yapıldığı ve sürüm geçmişi.
+- WINDOWS'U YENİDEN KURUNCA:
+  1) SesMerkezi klasörünü kopyalayıp Derle.bat ile derle (ya da önceden
+     derlenmiş SesMerkezi.exe'yi kopyala).
+  2) Programı aç; Windows "Ağ erişimine izin verilsin mi?" diye sorarsa
+     "İzin ver" de. Yardım sekmesinde "Tek Tuşla Kur"a bas.
+  3) Port numarası bütün bilgisayarlarda aynı olsun (24680).
+  4) Ayarlar'da "Uzaktan kontrol"ü işaretle, Klavye/Fare paylaşımını aç,
+     Ağ sekmesinden diğer bilgisayarı seç.
+  Ayarlarını korumak için yeniden kurmadan önce "Ayarları Yedekle"ye bas ve
+  oluşan .smyedek dosyasını USB belleğe koy. Kurulumdan sonra "Yedeği Geri
+  Yükle" ile o dosyayı seç; program yeniden açılır ve ayarların geri gelir.
+  (Kendi seçtiğin .wav dosyaları ve "Windows açılınca başlat" ayarı yedeğe
+  girmez.) Geri yüklemeden önceki ayarlar da kaybolmaz:
+  %APPDATA%\SesKoprusu\geri-yukleme-oncesi.smyedek dosyasında durur.
+- Ayar dosyaları güvenli kaydedilir: kayıt sırasında elektrik kesilip dosya
+  bozulursa program bir önceki ayarları (.yedek uzantılı dosya) kullanır.
+
+SORUN GİDERME
+- PORTLAR: Program tek bir port numarası üzerinden çalışır (varsayılan 24680).
+  Ses bu porttan, uzaktan kontrol +1 (24681), klavye/fare +2 (24682), dosya
+  aktarımı +3 (24683), mikrofon aktarma +4 (24684) üzerinden gider. Bu yüzden iki bilgisayarda Gönder ve
+  Al sekmelerindeki port numaraları AYNI olmalı; farklıysa ses, "Ağda Bul",
+  klavye/fare ve dosya aktarımı çalışmaz. Port kutuları fare tekerleğiyle
+  değişmez (yanlışlıkla değişmesin diye); değiştirmek için içine yazın. Ağ
+  sekmesi port uyuşmazlığını turuncu "PORT UYUŞMUYOR" uyarısıyla gösterir.
+- Ses gelmiyor / "Ağda Bul" diğer bilgisayarı bulamıyor: büyük ihtimalle
+  güvenlik duvarı. Windows yeni derlenen programa "İzin ver?" diye sorduğunda
+  pencere kapatılır ya da İptal denirse, o program için ENGELLEME kuralı
+  oluşturur ve bu kural port izinlerinden önce gelir. Ayarlar > "Güvenlik
+  Duvarı İzni Ekle" bu engelleme kurallarını siler ve programa tam izin
+  verir. Programı yeni bir klasöre çıkarıp derlediyseniz bu düğmeye iki
+  bilgisayarda da tekrar basın.
+- Oyun yönetici olarak çalışıyorsa ve kısayollar tepki vermiyorsa,
+  SesMerkezi.exe'yi de "Yönetici olarak çalıştır" ile açın.
+- Ekrandaki simgeler "tam ekran (exclusive fullscreen)" oyunlarda
+  görünmeyebilir; "Kenarlıksız pencere" modunda görünür.
+- Ekran ölçeklendirmesi %100'den farklıysa ekrandaki mikrofon simgeleri eski
+  yerlerinden biraz kaymış görünebilir; tepsi menüsünden bir kez yeniden
+  taşıyın.
+- Derleme hata verirse, Derle.bat penceresindeki hata mesajını Claude ile
+  paylaşın.

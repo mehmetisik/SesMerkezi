@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+bin/
+obj/
+.vs/
+*.user
+*.exe
+*.apk
+*.msix
+*.keystore
+*.jks
+*.pfx
+*.log
+Thumbs.db
+desktop.ini
